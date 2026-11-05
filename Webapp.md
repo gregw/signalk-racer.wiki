@@ -71,8 +71,14 @@ any route chosen from the list, in the order it is sailed:
 
 - **BTW / DTW**: the bearing and distance from the boat to each point;
 - **Leg heading / length**: from the previous point of the course;
-- **TWA**: on each leg in the current true wind direction, assuming it holds, to starboard (S)
-  or port (P), with whether it is a beat, reach or run.
+- **TWA**: on each leg in the true wind direction measured now, to starboard (S) or port (P),
+  with whether it is a beat, reach or run;
+- **Set**: the current measured now, relative to each leg, when it is known.
+
+The TWA and set are the conditions on the boat **now, projected onto every leg** as if they hold
+for the whole course. They are not a forecast: no GRIBs, weather models or tidal predictions are
+used, so on a long course, or with the tide turning, the later legs may see quite different
+conditions.
 
 On the active route, passed points are dimmed, the point being sailed to is highlighted, and the
 distance remaining is shown. The bearing and distance to the next point published by the server's
@@ -83,12 +89,12 @@ The next leg heading and TWA published by the plugin are also shown, and should 
 after the highlighted one. The point number and name stay in view when the table scrolls sideways.
 
 When the current is known (`environment.current`, or the set and drift paths published by e.g.
-signalk-derived-data), a blue arrow shows it relative to each leg: up with the leg, down against
-it, sideways across it, thicker the stronger it is, with its speed over it.
+signalk-derived-data), the Set column shows it as a blue arrow relative to each leg: up with the
+leg, down against it, sideways across it, thicker the stronger it is, with the drift over it.
 
 ![Course page](https://raw.githubusercontent.com/gregw/signalk-racer/main/images/racer-course.png)
 
 *The course page, sailing to the first point of a route, with a simulated 1.6 kn current setting
-195°: with the boat on the legs south, against it on the legs back north*
+195°, projected onto every leg: with the boat on the legs south, against it on the legs back north*
 
 _Moved from the README by Claude Code on behalf of @gregw._
