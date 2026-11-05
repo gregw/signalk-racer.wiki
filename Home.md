@@ -12,6 +12,7 @@ waypoints, and the distance, time to line and time to burn from the bow. See the
 
 ## How it works
 - [Algorithms](Algorithms) for the line, distance, time to line and time to burn
+- [VMG](VMG): the best, effective and (proposed) polar VMGs used for the time to line
 - [Bow position](Bow-position) and the server's GNSS (CCRP) correction
 - [API](API) for setting the line, timer and VMGs
 

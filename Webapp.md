@@ -37,4 +37,12 @@ Ideally, when approaching the line, the VMG projection should be just over the l
 
 See [Skip Widgets](Skip-Widgets) for a full description of the line visualisation.
 
+## VMG detail
+
+The "VMG detail" link under the VMG cross opens a page laid out as the same cross, showing for
+each direction everything behind its best VMG: the sample percentile, the polar VMG, the polar
+ratios, the tuned performance factor, any adjustment, the VMG now and the effective VMG. The
+centre shows the wind, the performance factor and the pooled speed ratios. The directions the
+time to line is built from are outlined. See [VMG](VMG) for how these are worked out.
+
 _Moved from the README by Claude Code on behalf of @gregw._

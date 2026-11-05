@@ -13,6 +13,8 @@ This plugin calculates and publishes the following Signal K paths:
 | `navigation.racing.bestVmg.toPortEnd`      | Best VMG along the line towards the port end (pin)                     | `m/s`                                              |     |
 | `navigation.racing.bestVmg.toStbEnd`       | Best VMG along the line towards the stb end (boat)                     | `m/s`                                              |     |
 | `navigation.racing.bestVmg.*.override`     | The manual adjustment behind each best VMG, `null` when not adjusted   | `m/s`                                              |     |
+| `navigation.racing.polarVmg.*`             | [Polar VMG](VMG#polar-vmg-in-a-direction) in each direction for the current wind, without the performance factor; `null` without a polar | `m/s` | |
+| `navigation.racing.tunedPerformanceFactor.*` | [Tuned performance factor](VMG#the-tuned-performance-factor) in each direction; `null` without a polar | `ratio` | |
 | `navigation.racing.effectiveVmg.toLine`    | VMG the perpendicular leg of the time to line is divided by            | `m/s`                                              |     |
 | `navigation.racing.effectiveVmg.alongLine` | VMG the along-line leg is divided by, 0 when inside the start zone     | `m/s`                                              |     |
 | `navigation.racing.startLinePort`          | Location of the port (pin) end of the start line                       | `{latitude,longitude}`                             | Y   |
@@ -24,6 +26,6 @@ This plugin calculates and publishes the following Signal K paths:
 | `navigation.racing.timeToBurn`             | Period of time delay before sailing to the at best VMG                 | `s`                                                |     |
 | `navigation.racing.startTime`              | The start time as an ISO timestamp                                     | `rfc3339`                                          |     |
 
-How each value is calculated is described in [Algorithms](Algorithms).
+How each value is calculated is described in [Algorithms](Algorithms), and the VMGs in [VMG](VMG).
 
 _Moved from the README by Claude Code on behalf of @gregw._

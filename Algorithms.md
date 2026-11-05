@@ -31,20 +31,12 @@ Line distances are measured from the **bow**, not the GPS position. How the bow 
 
 ## Time To Line (`navigation.racing.timeToLine`)
 
- - Uses the effective VMG as the maximum VMG of either the current COG/SOG or the 90th percentile of the VMG recently achieved (approx in the last 10 minutes).
-   This allows a boat to luff / delay without changing the time to line.
- - Each effective VMG is floored at `minEffectiveVmg` (default 0.5 knots), so a direction
-   with nothing collected yet - or a drifting boat - still yields a time rather than none.
-   The floor is not applied to the along-line leg when the boat is inside the start zone,
-   there being no such leg to sail.
  - A boat within the start zone has the time calculated by the perpendicular distance to the line divided by their effective VMG to the line.
  - A boat outside the start zone also has the perpendicular time plus the time calculated by the parallel distance to the zone divided by their effective VMG in that direction.
- - If the line is changed, then the samples used to calculate the effective VMGs are cleared.
- - The four collected VMGs are published under `navigation.racing.bestVmg.*` and may be manually
-   adjusted. An adjustment stands in for the 90th percentile of the samples, but the VMG the boat
-   is actually sailing still wins if it is better, so an adjustment can never make the estimate
-   ignore real progress. Adjustments are cleared when the start timer reaches zero, when the line
-   changes, and by the `reset` command.
+ - The effective VMG is the better of the boat's best VMG in that direction (from recent samples,
+   or a manual adjustment) and the VMG it is sailing right now, so a boat can luff or delay
+   without changing the time to line. How the best and effective VMGs are worked out, and how
+   the boat's polars are to be used, is described in [VMG](VMG).
  - Like the distance to line, it is only calculated while the start timer is counting down or when within `nearLineDistance` of the line.
 
 
