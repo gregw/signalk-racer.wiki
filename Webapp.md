@@ -1,8 +1,20 @@
-# Webapp Start Line Visualisation
+# Webapp
 
-![Signalk Racer](https://raw.githubusercontent.com/gregw/signalk-racer/signalk-racer-1.3.5/images/racer-webapp.png)
+The racer webapp opens on a menu of three pages:
 
-*The racer webapp: line adjustment, the approach to the line, best VMGs and the start timer*
+- **START**: the start line (select, set and adjust it), its visualisation with the time and
+  distance to the line, and the start timer;
+- **VMG**: the [VMG detail](#vmg-detail) page, including adjusting the best VMGs;
+- **COURSE**: the [course review](#course-review) of the active route.
+
+## Start line visualisation
+
+The start page on a phone: the start timer and its controls, then the line visualisation with
+the time and distance to the line, then the line selector and the buttons to set, move, rotate
+and swap the ends of the line.
+
+<img src="https://raw.githubusercontent.com/gregw/signalk-racer/main/images/racer-start-timer.png" alt="Start page: timer and line visualisation" width="300">
+<img src="https://raw.githubusercontent.com/gregw/signalk-racer/main/images/racer-start-line.png" alt="Start page: line visualisation and line adjustment" width="300">
 
 The webapp draws the line "line up": always horizontal, with the **port (pin) end to the left**
 and the **starboard (committee boat) end to the right**. The course side of the line is therefore
@@ -39,10 +51,44 @@ See [Skip Widgets](Skip-Widgets) for a full description of the line visualisatio
 
 ## VMG detail
 
-The "VMG detail" link under the VMG cross opens a page laid out as the same cross, showing for
+The VMG page is laid out as a cross, matching the line drawing, showing for
 each direction everything behind its best VMG: the sample percentile, the polar VMG, the polar
 ratios, the tuned performance factor, any adjustment, the VMG now and the effective VMG. The
 centre shows the wind, the performance factor and the pooled speed ratios. The directions the
 time to line is built from are outlined. See [VMG](VMG) for how these are worked out.
+
+![VMG page on a tablet](https://raw.githubusercontent.com/gregw/signalk-racer/main/images/racer-vmg-detail.png)
+
+*The VMG page on a landscape tablet, with illustrative values: a 12 kn northerly and a line square
+to it. Towards the course side the tuned factor (86%) has been learnt from 260 samples; towards the
+starboard end there are only 60, so it is half the direction's own ratio and half the pooled 88%;
+back from the course side has not been sailed, and a manual adjustment stands in*
+
+## Course review
+
+The course page has a row for every point of the active route, or of
+any route chosen from the list, in the order it is sailed:
+
+- **BTW / DTW**: the bearing and distance from the boat to each point;
+- **Leg heading / length**: from the previous point of the course;
+- **TWA**: on each leg in the current true wind direction, assuming it holds, to starboard (S)
+  or port (P), with whether it is a beat, reach or run.
+
+On the active route, passed points are dimmed, the point being sailed to is highlighted, and the
+distance remaining is shown. The bearing and distance to the next point published by the server's
+Course API, or by a chart plotter over NMEA (e.g. 0183 `RMB`/`BWC`, NMEA 2000 PGN 129284), are
+shown below the table, and on their own when there is no route. A waypoint moved since the route
+was made is flagged: the route keeps its own copy of the position, which is what is navigated to.
+The next leg heading and TWA published by the plugin are also shown, and should match the row
+after the highlighted one. The point number and name stay in view when the table scrolls sideways.
+
+When the current is known (`environment.current`, or the set and drift paths published by e.g.
+signalk-derived-data), a blue arrow shows it relative to each leg: up with the leg, down against
+it, sideways across it, thicker the stronger it is, with its speed over it.
+
+![Course page](https://raw.githubusercontent.com/gregw/signalk-racer/main/images/racer-course.png)
+
+*The course page, sailing to the first point of a route, with a simulated 1.6 kn current setting
+195°: with the boat on the legs south, against it on the legs back north*
 
 _Moved from the README by Claude Code on behalf of @gregw._
