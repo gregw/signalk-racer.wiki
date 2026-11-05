@@ -22,6 +22,30 @@ Payload:
 - `rotate`: angle in radians.
 
 
+## `navigation.racing.setStartLineName`
+
+Used to **select** which configured line is used, or to **deactivate** the line.
+
+Payload:
+```
+{
+  "startLineName": "club" | null,
+  "active": true | false
+}
+```
+
+- `startLineName`: a named line from the plugin configuration. `null`, empty or an unknown
+  name selects the default line.
+- `active`: `false` deactivates the line. Its ends, length, bearing, distance and times are
+  published as `null`, and it is neither looked for nor calculated, until a line is selected
+  again or an end of it is set (by `setStartLine` or a put to an end). The waypoints are left
+  as they are, so the same line can be brought back. `true` without a `startLineName`
+  reactivates the line that was selected.
+
+The configured lines, the selected one and whether it is active are published at
+`navigation.racing.lines` as `{pluginVersion, startLineName, active, lines: [{startLineName, startLineDescription}]}`.
+
+
 ## `navigation.racing.swapStartLine`
 
 Used to **swap** the port (pin) and starboard (boat) ends of the line, reversing its bearing.
