@@ -8,11 +8,19 @@ In short, the **effective VMG** in a direction is the best of:
 
 - the **best VMG**: 
   + with a polar, the polar VMG for the current wind times a performance factor
-    tuned by recent sailing; 
+    tuned by recent sailing. Recent sailing is measured over the ground in today's conditions,
+    so it allows for things the polar does not, such as current, sea state, crew and sail
+    choice; 
   + without one, a high percentile of the recent samples (or a manual
       adjustment in place of either);
 - the VMG the boat is **achieving right now**;
 - a **minimum**, `minEffectiveVmg` (0.5 kn), so there is always an estimate.
+
+The webapp's VMG detail page shows each of these for the four directions. The large number is
+the effective VMG, and what is forcing it is highlighted in yellow. The directions outlined in
+yellow are the legs the time to line is built from:
+
+![VMG detail page](https://raw.githubusercontent.com/gregw/signalk-racer/main/images/racer-vmg-detail.png)
 
 > **Status:** sections marked **Current** describe how racer works without a polar, and how
 > it has worked since 1.3. **Using the boat's polars** is new in 2.0.0.
