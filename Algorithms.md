@@ -12,11 +12,11 @@ Line distances are measured from the **bow**, not the GPS position. How the bow 
 
 ![Distance to Start Line](https://raw.githubusercontent.com/gregw/signalk-racer/signalk-racer-1.3.5/images/racer-line.png)
 
-*The start zone: inside it the distance is straight across to the line, outside it the boat must first reach the zone*
+*The start VMG zone: inside it the distance is straight across to the line, outside it the boat must first reach the zone*
 
 - Computes the distance from the **bow** of the boat to the configured start line.  
-- For boats within the start zone (defined as with a 45 degree bearing to each end of the line), the perpendicular distance to the line is used.
-- For boats outside of the start zone, the distance parallel to the line to reach the zone is added to their perpendicular distance to the line.
+- For boats within the [start VMG zone](Start-VMG-Zone) (bounded off each end of the line by a transition line from the boat's tack and gybe angles, or the default fixed 45°), the perpendicular distance to the line is used.
+- For boats outside of the start VMG zone, the distance parallel to the line to reach the zone is added to their perpendicular distance to the line.
 - Uses the [bow position](Bow-position) rather than the GPS position.
 - The result is:
     - **Negative** when the bow is **over the line (OCS)**
@@ -31,8 +31,11 @@ Line distances are measured from the **bow**, not the GPS position. How the bow 
 
 ## Time To Line (`navigation.racing.timeToLine`)
 
- - A boat within the start zone has the time calculated by the perpendicular distance to the line divided by their effective VMG to the line.
- - A boat outside the start zone also has the perpendicular time plus the time calculated by the parallel distance to the zone divided by their effective VMG in that direction.
+ - A boat within the start VMG zone has the time calculated by the perpendicular distance to the line divided by their effective VMG to the line.
+ - A boat outside the start VMG zone also has the perpendicular time plus the time calculated by the parallel distance to the zone divided by their effective VMG in that direction.
+ - A boat on the course side (OCS) has three legs: back away from the course side to a clearance
+   behind the line (`ocsClearance` boat lengths), along the line into the zone if it is beyond
+   an end, then back up to the line. See [OCS before the start](Start-VMG-Zone#ocs-before-the-start).
  - The effective VMG is the better of the boat's best VMG in that direction (from recent samples,
    or a manual adjustment) and the VMG it is sailing right now, so a boat can luff or delay
    without changing the time to line. How the best and effective VMGs are worked out, and how

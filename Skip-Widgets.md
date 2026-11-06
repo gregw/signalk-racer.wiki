@@ -2,15 +2,15 @@
 
 The Skip instrument plugin includes widgets for `racer-timer`, `racer-line` and `race-line-view`. The KIP plugin also contains older `racer-timer` and `racer-line` widgets.   
 
-![Skip Line View:  Approaching the start zone](https://raw.githubusercontent.com/gregw/signalk-racer/signalk-racer-1.3.5/images/racer-skip-approach.png)
+![Skip Line View:  Approaching the start VMG zone](https://raw.githubusercontent.com/gregw/signalk-racer/signalk-racer-1.3.5/images/racer-skip-approach.png)
 
-*Approaching the start zone*
+*Approaching the start VMG zone*
 
 The `skip-line-view` widget is a graphical alternative to the `racer-line` widget, both have similar features.
 The screenshot above shows the Skip `racer-line-view` widget with:
  + Line always displayed horizontally, with extension lines and 45-degree approaches
  + The current True Wind Direction (TWD) is shown in the top right
- + The distance the boat needs to cover to both reach the start zone (72m) and to reach the line (21m) is shown.
+ + The distance the boat needs to cover to both reach the start VMG zone (72m) and to reach the line (21m) is shown.
  + The blue projection line showing where the boat will be at the start time on the current course and speed (COG/SOG)
  + The best VMG dot showing where the boat could be if it sails to the zone and then the line at its best VMG.
  + The time to line (0:43) is shown in seconds for the boat's best VMG.

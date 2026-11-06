@@ -32,12 +32,12 @@ Every VMG is measured relative to the start line, not to the wind. There are fou
 | Name             | Direction                                               | Used for                              |
 |------------------|---------------------------------------------------------|---------------------------------------|
 | `toCourseSide`   | Across the line, towards the course side                | The leg to the line                   |
-| `fromCourseSide` | Across the line, back from the course side              | The leg back to the line when OCS     |
+| `fromCourseSide` | Across the line, back from the course side              | The leg away from the line when OCS   |
 | `toPortEnd`      | Along the line, towards the port end (pin)              | The leg out to the zone at the boat end |
 | `toStbEnd`       | Along the line, towards the starboard end (boat)        | The leg out to the zone at the pin end  |
 
-The time to line follows an L: along the line out to the 45° start zone (if the boat is outside
-it), then across to the line. See [Algorithms](Algorithms#time-to-line-navigationracingtimetoline).
+The time to line follows an L: along the line out to the [start VMG zone](Start-VMG-Zone) (if the
+boat is outside it), then across to the line. See [Algorithms](Algorithms#time-to-line-navigationracingtimetoline).
 Each leg is divided by the VMG for its direction.
 
 ## Collected samples (Current)
@@ -87,11 +87,13 @@ bestVmg = override, if set
 
 ## Effective VMG (Current)
 
-`navigation.racing.effectiveVmg.toLine` and `.alongLine` are the two VMGs the time to line
-is actually divided by. Each one first picks the best VMG for the direction of its leg:
+`navigation.racing.effectiveVmg.toLine`, `.alongLine` and `.awayFromLine` are the VMGs the time
+to line is actually divided by. Each one first picks the best VMG for the direction of its leg:
 
-- `toLine`: `toCourseSide`, or `fromCourseSide` when OCS
+- `toLine`: `toCourseSide`
 - `alongLine`: `toStbEnd` when the pin is the closest end, `toPortEnd` when the boat end is
+- `awayFromLine`: `fromCourseSide`, only when OCS, for the leg back away from the course side
+  (see [OCS before the start](Start-VMG-Zone#ocs-before-the-start)); 0 otherwise
 
 and then:
 
@@ -100,7 +102,8 @@ effectiveVmg = max(bestVmg, currentVmg, minEffectiveVmg)
 ```
 
 - `currentVmg` is the boat's VMG in that direction right now, from COG/SOG. It wins when it
-  is better, as the boat beating the estimate is hard evidence. A boat luffing to kill time
+  is better, as the boat beating the estimate is hard evidence. When OCS, it is not used for
+  `toLine`, as that leg is sailed later, back up from the clearance. A boat luffing to kill time
   does not change the time to line, as the best VMG still holds.
 - `minEffectiveVmg` (default 0.5 kn) is a floor, so that a direction with no samples, or a
   drifting boat, still gives a time. It is not applied to `alongLine` when the boat is inside
@@ -352,8 +355,7 @@ A soft dependency, following the plan agreed in
 - **Later:** with both over-ground and through-water data, the current is known (SOG/COG
   less STW/heading), so an unsailed direction could be estimated as
   `polarVmg(d) × pooledFactor + current · d`, predicting the current rather than ignoring it.
-  The polar also gives the heading and boat speed for each VMG, for drawing; the
-  start zone angle could come from the polar rather than being fixed at 45°; and the same
+  The polar also gives the heading and boat speed for each VMG, for drawing; and the same
   polar VMGs are what the [layline calculations](https://github.com/gregw/signalk-racer/issues/4)
   will need.
 

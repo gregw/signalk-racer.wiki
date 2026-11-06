@@ -4,7 +4,7 @@ This plugin calculates and publishes the following Signal K paths:
 
 | Path                                       | Description                                                            | Units                                              | Std |
 |--------------------------------------------|------------------------------------------------------------------------|----------------------------------------------------|-----|
-| `navigation.racing.distanceStartline`      | Signed minimum distance from the bow to the start line                 | `m`                                                | Y   |
+| `navigation.racing.distanceStartline`      | Distance from the bow to the start line: along the line into the start VMG zone, then across; negative when OCS, the distance on the course side | `m` | Y |
 | `navigation.racing.startLineLength`        | Total length of the start line                                         | `m`                                                |     |
 | `navigation.racing.startLineBearing`       | Bearing of the start line, from the stb end to the port end            | `rad`                                              |     |
 | `navigation.racing.stbLineBias`            | Bias of the start line toward the starboard end                        | `m`                                                |     |
@@ -15,8 +15,12 @@ This plugin calculates and publishes the following Signal K paths:
 | `navigation.racing.bestVmg.*.override`     | The manual adjustment behind each best VMG, `null` when not adjusted   | `m/s`                                              |     |
 | `navigation.racing.polarVmg.*`             | [Polar VMG](VMG#polar-vmg-in-a-direction) in each direction for the current wind, without the performance factor; `null` without a polar | `m/s` | |
 | `navigation.racing.tunedPerformanceFactor.*` | [Tuned performance factor](VMG#the-tuned-performance-factor) in each direction; `null` without a polar | `ratio` | |
-| `navigation.racing.effectiveVmg.toLine`    | VMG the perpendicular leg of the time to line is divided by            | `m/s`                                              |     |
-| `navigation.racing.effectiveVmg.alongLine` | VMG the along-line leg is divided by, 0 when inside the start zone     | `m/s`                                              |     |
+| `navigation.racing.effectiveVmg.toLine`    | VMG the leg across to the line, towards the course side, is divided by | `m/s`                                              |     |
+| `navigation.racing.effectiveVmg.alongLine` | VMG the along-line leg is divided by, 0 when inside the start VMG zone     | `m/s`                                              |     |
+| `navigation.racing.effectiveVmg.awayFromLine` | When OCS, VMG the leg back away from the course side is divided by; 0 otherwise | `m/s`                                   |     |
+| `navigation.racing.startVmgZone.portAngle` | [Start VMG zone](Start-VMG-Zone) transition line at the pin: its angle below the line's extension beyond the pin | `rad` | |
+| `navigation.racing.startVmgZone.stbAngle`  | Start VMG zone transition line at the committee boat: its angle below the line's extension beyond the boat | `rad` | |
+| `navigation.racing.startVmgZone.ocsClearance` | How far behind the line an OCS boat is charged for returning to   | `m`                                                |     |
 | `navigation.racing.startLinePort`          | Location of the port (pin) end of the start line                       | `{latitude,longitude}`                             | Y   |
 | `navigation.racing.startLineStb`           | Location of the starboard (boat) end of the start line                 | `{latitude,longitude}`                             | Y   |
 | `navigation.racing.nextLegHeading`         | True heading for the next leg of the course                            | `rad`                                              |     |
