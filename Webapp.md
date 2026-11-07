@@ -90,7 +90,9 @@ back from the course side has not been sailed, and a manual adjustment stands in
 The course page has a row for every point of the active route, or of
 any route chosen from the list, in the order it is sailed:
 
-- **BTW / DTW**: the bearing and distance from the boat to each point;
+- **BTW / DTW**: the bearing and distance from the boat to each point, in smaller type, shown
+  when the box beside the **Waypoint** heading is ticked (unticked by default; the choice is
+  remembered in the browser);
 - **Leg heading / length**: from the previous point of the course;
 - **TWA**: on each leg in the true wind direction measured now, with the favoured tack,
   starboard (S) or port (P), and whether it is a beat, reach or run (see below);
@@ -109,8 +111,7 @@ the gybe angle, and otherwise a **reach**. The angles are `performance.beatAngle
 `performance.gybeAngle`, published by e.g.
 [signalk-polar-performance-plugin](https://www.npmjs.com/package/signalk-polar-performance-plugin);
 without them, the active polar's best VMG angles in the TWS; and without a polar, 45° and 135°
-(tacking and gybing through 90°). The angles used, and where they came from, are shown under the
-totals. A beat or run is sailed as two tacks or gybes at those angles, split to make good the leg: the S or P is the tack sailed most, and is smaller and fainter the closer the leg
+(tacking and gybing through 90°). A beat or run is sailed as two tacks or gybes at those angles, split to make good the leg: the S or P is the tack sailed most, and is smaller and fainter the closer the leg
 is to even on both.
 
 Above the table are the totals for the course still to sail: the time beating, reaching and
@@ -147,9 +148,9 @@ leg, down against it, sideways across it, thicker the stronger it is, with the s
 ![Course page](https://raw.githubusercontent.com/gregw/signalk-racer/main/images/racer-course.png)
 
 *The course page sailing to the first point of the active route, in the live wind (TWD 045° at
-13.2 kn) and a current set by hand (0.5 kn setting 097°). Each leg is a beat, reach or run on its
-favoured tack, with the apparent wind and VMG at the polar speed, and the ETA at each point.
-Above the table, the share of the time on each kind of leg and tack, and the time to finish, with
-the published tack and gybe angles*
+13.2 kn), with no current known. Each leg is a beat, reach or run on its favoured tack, with the
+apparent wind and VMG at the polar speed, and the ETA at each point. Above the table, the share
+of the time on each kind of leg and tack, and the time to finish. Below it, the next leg as
+published by the plugin, matching row 2*
 
 _Moved from the README by Claude Code on behalf of @gregw._
