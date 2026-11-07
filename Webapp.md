@@ -146,10 +146,10 @@ leg, down against it, sideways across it, thicker the stronger it is, with the s
 
 ![Course page](https://raw.githubusercontent.com/gregw/signalk-racer/main/images/racer-course.png)
 
-*The course page reviewing a route that is not active, in a wind and current set by hand: TWD
-065° at 13.2 kn, and a 0.2 kn current setting 090°. Each leg is a beat, reach or run on its
-favoured tack, with the apparent wind and VMG at the polar speed, and the time from the first
-point. Above the table, the share of the time on each kind of leg and tack, with the published
-tack and gybe angles*
+*The course page sailing to the first point of the active route, in the live wind (TWD 045° at
+13.2 kn) and a current set by hand (0.5 kn setting 097°). Each leg is a beat, reach or run on its
+favoured tack, with the apparent wind and VMG at the polar speed, and the ETA at each point.
+Above the table, the share of the time on each kind of leg and tack, and the time to finish, with
+the published tack and gybe angles*
 
 _Moved from the README by Claude Code on behalf of @gregw._
