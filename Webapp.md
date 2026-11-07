@@ -92,14 +92,45 @@ any route chosen from the list, in the order it is sailed:
 
 - **BTW / DTW**: the bearing and distance from the boat to each point;
 - **Leg heading / length**: from the previous point of the course;
-- **TWA**: on each leg in the true wind direction measured now, to starboard (S) or port (P),
-  with whether it is a beat, reach or run;
+- **TWA**: on each leg in the true wind direction measured now, with the favoured tack,
+  starboard (S) or port (P), and whether it is a beat, reach or run (see below);
+- **AWA / AWS / VMG / ETA**, with an active polar: the apparent wind sailing each leg (on the
+  tack sailed most), the speed made good along it, and the arrival at each point, all at the
+  polar speed with its performance factor in the TWS (see below);
 - **Set**: the current measured now, relative to each leg, when it is known.
 
 The TWA and set are the conditions on the boat **now, projected onto every leg** as if they hold
 for the whole course. They are not a forecast: no GRIBs, weather models or tidal predictions are
 used, so on a long course, or with the tide turning, the later legs may see quite different
 conditions.
+
+A leg is a **beat** when its TWA is within the tack (beat) angle, a **run** when it is beyond
+the gybe angle, and otherwise a **reach**. The angles are `performance.beatAngle` and
+`performance.gybeAngle`, published by e.g.
+[signalk-polar-performance-plugin](https://www.npmjs.com/package/signalk-polar-performance-plugin);
+without them, the active polar's best VMG angles in the TWS; and without a polar, 45° and 135°
+(tacking and gybing through 90°). The angles used, and where they came from, are shown under the
+totals. A beat or run is sailed as two tacks or gybes at those angles, split to make good the leg: the S or P is the tack sailed most, and is smaller and fainter the closer the leg
+is to even on both.
+
+Above the table are the totals for the course still to sail: the time beating, reaching and
+running, and on port and starboard, and with a polar the time to sail it. Times are at the
+active polar's speeds in the TWS; without a polar, the distance sailed is used instead.
+
+With a polar, each leg is timed at the polar speed (STW) at the angle sailed, times the
+performance factor. Its VMG is the leg's length over that time, and the AWA and AWS come from
+the TWS and that STW. The ETA adds up the legs from now, on the active route; on any other
+route the Time column is the time from its first point instead. The current is not allowed
+for.
+
+To review the course in another wind, untick **Live** and set the TWD and TWS, typing them or
+with the − and + buttons (5° and 1 kn a press). The TWAs and totals update to match. Tick **Live** to go
+back to the wind measured on the boat. Without a live wind, **Live** can't be ticked and the
+wind can only be set by hand.
+
+The current has its own **Live** box: untick it to set the set (the direction it flows
+towards) and drift, typing them or with the − and + buttons (5° and 0.2 kn a press), and the
+Set column shows that current against each leg instead.
 
 On the active route, passed points are dimmed, the point being sailed to is highlighted, and the
 distance remaining is shown. The bearing and distance to the next point published by the server's
@@ -111,11 +142,14 @@ after the highlighted one. The point number and name stay in view when the table
 
 When the current is known (`environment.current`, or the set and drift paths published by e.g.
 signalk-derived-data), the Set column shows it as a blue arrow relative to each leg: up with the
-leg, down against it, sideways across it, thicker the stronger it is, with the drift over it.
+leg, down against it, sideways across it, thicker the stronger it is, with the set and drift in its tooltip.
 
 ![Course page](https://raw.githubusercontent.com/gregw/signalk-racer/main/images/racer-course.png)
 
-*The course page, sailing to the first point of a route, with a simulated 1.6 kn current setting
-195°, projected onto every leg: with the boat on the legs south, against it on the legs back north*
+*The course page reviewing a route that is not active, in a wind and current set by hand: TWD
+065° at 13.2 kn, and a 0.2 kn current setting 090°. Each leg is a beat, reach or run on its
+favoured tack, with the apparent wind and VMG at the polar speed, and the time from the first
+point. Above the table, the share of the time on each kind of leg and tack, with the published
+tack and gybe angles*
 
 _Moved from the README by Claude Code on behalf of @gregw._
