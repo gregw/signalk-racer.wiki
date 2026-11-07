@@ -20,9 +20,9 @@ You can configure the plugin via the Signal K web interface or by editing `setti
 | `percentile`              | Percentile of the samples used for each best VMG (0-1)                  | `0.9`         |
 | `maxSampleAge`            | Minutes after which VMG samples are discarded                           | `10`          |
 | `maxPolarRatio`           | Percentage of the polar above which a VMG sample is discarded (motoring) | `120`        |
-| `useTackGybeAngles`       | Take the [start VMG zone](Start-VMG-Zone) from the tack and gybe angles, rather than the default fixed 45° | `true` |
-| `startVmgZoneCap`         | The flattest a start VMG zone transition line can be, below the line's extension (degrees) | `35` |
-| `ocsClearance`            | Boat lengths behind the line an OCS boat returns to before sailing to the line again | `3` |
+| `startVmgZoneAngle`       | Angle of the [start VMG zone](Start-VMG-Zone)'s edges, in degrees below the line's extension off each end | `60` |
+| `showLaylines`            | Draw the lay lines to each end of the line in the [webapp](Webapp#lay-lines)'s line view, from `performance.beatAngle`, `performance.gybeAngle` (45° off the wind when not published) and the TWD | `true` |
+| `clearance`               | Boat lengths behind the line that a boat outside the [start VMG zone](Start-VMG-Zone), or OCS, approaches the zone from | `2` |
 | `usePolars`               | Use the active polar from signalk-polar-management, when installed      | `true`        |
 | `nearLineDistance`        | Distance to line within which it is calculated without a countdown (nm) | `1`           |
 | `lines`                   | Array of named lines                                                    | null          |

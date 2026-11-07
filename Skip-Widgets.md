@@ -53,7 +53,7 @@ The second mode screen selected from the `racer-line-view` widget allows each en
 
 *Best VMGs*
 
-The third mode screen selected from the `racer-line-view` widget displays the [best VMGs](VMG#best-vmg-current) relative to the line that have been calculated by the plugin. These may be selected and manually adjusted with the "VMG" button; "Reset" to remove all manual adjustments; or "Clear" to discard all collected VMG samples.
+The third mode screen selected from the `racer-line-view` widget displays the [best VMGs](Start-VMG#best-vmg-current) relative to the line that have been calculated by the plugin. These may be selected and manually adjusted with the "VMG" button; "Reset" to remove all manual adjustments; or "Clear" to discard all collected VMG samples.
 
 ![Skip Timer:  Start Timer](https://raw.githubusercontent.com/gregw/signalk-racer/signalk-racer-1.3.5/images/racer-timer-start.png)
 

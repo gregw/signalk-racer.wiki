@@ -1,8 +1,13 @@
-# VMG: best, effective and polar
+# Start VMG
 
-The time to line is the distance to the line divided by a velocity made good (VMG). This page
-describes how racer works out those VMGs, from the samples alone and, since 2.0.0, from the
-boat's polars.
+This page is about the special case of sailing in the start area before the start. Until the
+gun, a boat is not sailing a course to a mark: it is manoeuvring behind the line, and the
+direction it needs to sail depends on where it is relative to the line, not on the wind alone.
+So racer measures velocity made good (VMG) relative to the start line, and uses it to estimate
+the time to line: the distance to the line divided by a VMG.
+
+This page describes how racer works out those start VMGs, from the samples alone and, since
+2.0.0, from the boat's polars.
 
 In short, the **effective VMG** in a direction is the best of:
 
@@ -32,12 +37,12 @@ Every VMG is measured relative to the start line, not to the wind. There are fou
 | Name             | Direction                                               | Used for                              |
 |------------------|---------------------------------------------------------|---------------------------------------|
 | `toCourseSide`   | Across the line, towards the course side                | The leg to the line                   |
-| `fromCourseSide` | Across the line, back from the course side              | The leg away from the line when OCS   |
+| `fromCourseSide` | Across the line, back from the course side              | The leg back from the line, or back behind it when OCS |
 | `toPortEnd`      | Along the line, towards the port end (pin)              | The leg out to the zone at the boat end |
 | `toStbEnd`       | Along the line, towards the starboard end (boat)        | The leg out to the zone at the pin end  |
 
-The time to line follows an L: along the line out to the [start VMG zone](Start-VMG-Zone) (if the
-boat is outside it), then across to the line. See [Algorithms](Algorithms#time-to-line-navigationracingtimetoline).
+The time to line follows up to three legs: back to the clearance behind the line, along the line
+into the [start VMG zone](Start-VMG-Zone) (if the boat is outside it), then across to the line. See [Algorithms](Algorithms#time-to-line-navigationracingtimetoline).
 Each leg is divided by the VMG for its direction.
 
 ## Collected samples (Current)
@@ -92,8 +97,9 @@ to line is actually divided by. Each one first picks the best VMG for the direct
 
 - `toLine`: `toCourseSide`
 - `alongLine`: `toStbEnd` when the pin is the closest end, `toPortEnd` when the boat end is
-- `awayFromLine`: `fromCourseSide`, only when OCS, for the leg back away from the course side
-  (see [OCS before the start](Start-VMG-Zone#ocs-before-the-start)); 0 otherwise
+- `awayFromLine`: `fromCourseSide`, for the leg back away from the line, when OCS or outside
+  the zone and shallower than the clearance (see
+  [Outside the zone](Start-VMG-Zone#outside-the-zone)); 0 otherwise
 
 and then:
 
@@ -102,8 +108,8 @@ effectiveVmg = max(bestVmg, currentVmg, minEffectiveVmg)
 ```
 
 - `currentVmg` is the boat's VMG in that direction right now, from COG/SOG. It wins when it
-  is better, as the boat beating the estimate is hard evidence. When OCS, it is not used for
-  `toLine`, as that leg is sailed later, back up from the clearance. A boat luffing to kill time
+  is better, as the boat beating the estimate is hard evidence. After a leg back to the
+  clearance, it is not used for `toLine`, as that leg is sailed later, back up from the clearance. A boat luffing to kill time
   does not change the time to line, as the best VMG still holds.
 - `minEffectiveVmg` (default 0.5 kn) is a floor, so that a direction with no samples, or a
   drifting boat, still gives a time. It is not applied to `alongLine` when the boat is inside

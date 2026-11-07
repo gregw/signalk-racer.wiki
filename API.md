@@ -90,6 +90,19 @@ Payload:
 }
 ```
 
+## `GET /plugins/signalk-racer/settings`
+
+The plugin's display settings, for the webapp and any other client drawing the line:
+
+```
+{
+  "showLaylines": true,
+  "startVmgZoneAngle": 60
+}
+```
+
+`startVmgZoneAngle` is in degrees; it is also published as `navigation.racing.startVmgZone.angle`.
+
 The OpenAPI description is in [`openapi.json`](https://github.com/gregw/signalk-racer/blob/main/openapi.json).
 
 _Moved from the README by Claude Code on behalf of @gregw._

@@ -10,8 +10,13 @@ The racer webapp opens on a menu of three pages:
 ## Start line visualisation
 
 The start page on a phone: the start timer and its controls, then the line visualisation with
-the time and distance to the line, then the line selector and the buttons to set, move, rotate
-and swap the ends of the line.
+the time to line (TTL), time to burn (TTB, amber when late) and distance to line (DTL), then the line selector and the buttons to set, move, rotate
+and swap the ends of the line. Here the wind is 20° to the right of square to the line, so the
+starboard end is favoured. With 32s to the start, the boat is 42m behind the line and 17m
+outside the [start VMG zone](Start-VMG-Zone) beyond the starboard end, reaching towards the
+zone on starboard tack, 10° above parallel to the line. The time to line is for 17m along the
+line into the zone, then 42m up to the line: 25s, so the boat has 7s to burn, and the circle
+above the line marks where it would get to at the gun.
 
 <img src="https://raw.githubusercontent.com/gregw/signalk-racer/main/images/racer-start-timer.png" alt="Start page: timer and line visualisation" width="300">
 <img src="https://raw.githubusercontent.com/gregw/signalk-racer/main/images/racer-start-line.png" alt="Start page: line visualisation and line adjustment" width="300">
@@ -47,6 +52,22 @@ A round hollow dot is displayed along the distance to line vectors that shows wh
 
 Ideally, when approaching the line, the VMG projection should be just over the line and the Course projection just behind the line. This indicates that the boat is sailing near to the line at the start and can speed up to be exactly on time.
 
+## Lay lines
+
+With the `showLaylines` option on (the default), the lay lines to each end of the line are
+drawn as long dashed lines: green for starboard tack, red for port. They come from the TWD and
+the beat and gybe angles (`performance.beatAngle` and `performance.gybeAngle`) published by
+another plugin, such as
+[signalk-polar-performance-plugin](https://www.npmjs.com/package/signalk-polar-performance-plugin).
+Without those angles, a beat angle of 45° and a gybe angle of 135° (45° off dead downwind) are
+used. Only the lay lines laid from behind the line are drawn: upwind, the close hauled ones;
+downwind, the gybe angle ones; on a reach, one of each. In the screenshots above, the wind is
+20° to the right of square, so the starboard tack lay lines (green) come back steeply from each
+end, and the port tack ones (red) lie closer to the line.
+
+The lay lines are only for reference. The time to line is worked out from the
+[start VMG zone](Start-VMG-Zone), not from them.
+
 See [Skip Widgets](Skip-Widgets) for a full description of the line visualisation.
 
 ## VMG detail
@@ -55,7 +76,7 @@ The VMG page is laid out as a cross, matching the line drawing, showing for
 each direction everything behind its best VMG: the sample percentile, the polar VMG, the polar
 ratios, the tuned performance factor, any adjustment, the VMG now and the effective VMG. The
 centre shows the wind, the performance factor and the pooled speed ratios. The directions the
-time to line is built from are outlined. See [VMG](VMG) for how these are worked out.
+time to line is built from are outlined. See [Start VMG](Start-VMG) for how these are worked out.
 
 ![VMG page on a tablet](https://raw.githubusercontent.com/gregw/signalk-racer/main/images/racer-vmg-detail.png)
 
