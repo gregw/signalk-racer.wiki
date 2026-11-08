@@ -17,11 +17,29 @@ The menu page also sets the theme for the whole webapp, remembered in the browse
 - **Auto** (the default): Night when the boat's `environment.mode` is `night`, otherwise the
   device's own light or dark setting.
 
+<img src="https://raw.githubusercontent.com/gregw/signalk-racer/main/images/racer-menu-phone.png" alt="The menu page on a phone" height="400">
+<img src="https://raw.githubusercontent.com/gregw/signalk-racer/main/images/racer-menu-tablet.png" alt="The menu page on a tablet" height="400">
+
+*The menu page in the Dark theme, on a phone and on a tablet in landscape.*
+
 ## Start line visualisation
 
-The start page on a phone: the start timer and its controls, then the line visualisation with
-the time to line (TTL), time to burn (TTB, amber when late) and distance to line (DTL), then the line selector and the buttons to set, move, rotate
-and swap the ends of the line. Here the wind is 20° to the right of square to the line, so the
+The start page: the time to start, the start timer's controls, then the line visualisation with
+the time to line (TTL), time to burn (TTB, amber when late) and distance to line (DTL), then the
+line selector and the buttons to set, move, rotate and swap the ends of the line. The ☰ button
+beside the time to start hides or shows the timer controls, and the one beside the DTL the line
+selector and buttons. Both are hidden at first, and the browser remembers which are shown. With
+both hidden, the page fits the window: the time to start at the top, TTL, TTB and DTL along the
+bottom, and the drawing filling the space between; with either shown, the page scrolls.
+
+<img src="https://raw.githubusercontent.com/gregw/signalk-racer/main/images/racer-start-phone.png" alt="Start page with its controls hidden on a phone" height="400">
+<img src="https://raw.githubusercontent.com/gregw/signalk-racer/main/images/racer-start-tablet.png" alt="Start page with its controls hidden on a tablet" height="400">
+
+*With 43s to the start, the boat is 77m behind a 100m line, below its starboard end, with the
+wind and the current (blue) top right: 31s to the line, so 11s to burn. The circle above the
+line marks where it would get to at the gun.*
+
+With the controls shown, on a phone. Here the wind is 20° to the right of square to the line, so the
 starboard end is favoured. With 32s to the start, the boat is 42m behind the line and 17m
 outside the [start VMG zone](Start-VMG-Zone) beyond the starboard end, reaching towards the
 zone on starboard tack, 10° above parallel to the line. The time to line is for 17m along the
@@ -78,7 +96,7 @@ end, and the port tack ones (red) lie closer to the line.
 The lay lines are only for reference. The time to line is worked out from the
 [start VMG zone](Start-VMG-Zone), not from them.
 
-The current, when known, is shown as a blue arrow beside the wind arrow, pointing the way it
+The current, when known, is shown as a blue arrow below the wind arrow, pointing the way it
 flows.
 
 See [Skip Widgets](Skip-Widgets) for a full description of the line visualisation.
@@ -87,8 +105,8 @@ See [Skip Widgets](Skip-Widgets) for a full description of the line visualisatio
 
 The lay lines page draws the waypoint being sailed to (the Course API's next point) at the
 top middle, with a dashed circle three boat lengths around it, and the boat at true scale,
-with an arrow for a minute's sailing at its COG and SOG, and its track over the last hour
-(kept in the browser while the page is open). The bearing to the waypoint is always straight
+with an arrow for a minute's sailing at its COG and SOG, and its track over the last 15 minutes
+(kept in the browser while the page is open; reloading the page twice within 10 seconds clears it). The bearing to the waypoint is always straight
 up, so a north arrow is drawn top left; the wind and, when known, the current (blue) are drawn
 top right.
 
@@ -105,9 +123,16 @@ drawing: rungs square to the wind, one through the waypoint and the rest a round
 apart (given bottom left), each one a step nearer to or further from the waypoint upwind.
 
 Below the drawing are the bearing (BTW) and distance (DTW) to the waypoint, and the time and
-distance to each [lay line](Algorithms#lay-lines) as the plugin publishes them: **TO LAY LINE**,
-sailing on, and **AFTER TACK** (or **AFTER GYBE** downwind), tacking now. Past a lay line, they
+distance to each [lay line](Algorithms#lay-lines) as the plugin publishes them, time then distance:
+**Lay Line**, sailing on, and **Other Lay**, tacking (or gybing, downwind) now. Past a lay line, they
 are negative, in amber.
+
+<img src="https://raw.githubusercontent.com/gregw/signalk-racer/main/images/racer-laylines-phone.png" alt="Lay lines page on a phone" height="400">
+<img src="https://raw.githubusercontent.com/gregw/signalk-racer/main/images/racer-laylines-tablet.png" alt="Lay lines page on a tablet" height="400">
+
+*Sailing to reefBoat, 83m away, with a 2 minute track behind, the three boat length circle round
+the waypoint and the current (blue) under the wind arrow. 40s (81m) on to the lay line, or 10s
+(20m) after a tack to the other one.*
 
 ## VMG detail
 
@@ -136,8 +161,9 @@ browser:
 - **Leg heading / length**: from the previous point of the course;
 - **TWA**: on each leg in the true wind direction measured now, with the favoured tack,
   starboard (S) or port (P), and whether it is a beat, reach or run (see below);
-- **AWA / AWS / VMG / ETA**, with an active polar: the apparent wind sailing each leg (on the
-  tack sailed most), the speed made good along it, and the arrival at each point, all at the
+- **AWA / AWS / VMG / Leg time / ETA**, with an active polar: the apparent wind sailing each leg (on the
+  tack sailed most), the speed made good along it, the time to sail it (HH:MM, hidden by
+  default), and the arrival at each point, all at the
   polar speed with its performance factor in the TWS (see below);
 - **Set**: the current measured now, relative to each leg, when it is known.
 
@@ -178,7 +204,8 @@ on the active route, **Deactivate** clears the course, and **<** and **>** move 
 sailed to back or on one. Changing the course needs a login with write access.
 
 On the active route, passed points are dimmed, the point being sailed to is highlighted, and the
-distance remaining is shown. The bearing and distance to the next point published by the server's
+distance remaining is shown. The highlighted row's figures (bearing, distance, TWA, polar figures
+and current) are from the boat's position rather than the last point, in blue. The bearing and distance to the next point published by the server's
 Course API, or by a chart plotter over NMEA (e.g. 0183 `RMB`/`BWC`, NMEA 2000 PGN 129284), are
 shown below the table, and on their own when there is no route. A waypoint moved since the route
 was made is flagged: the route keeps its own copy of the position, which is what is navigated to.
@@ -196,5 +223,12 @@ leg, down against it, sideways across it, thicker the stronger it is, with the s
 apparent wind and VMG at the polar speed, and the ETA at each point. Above the table, the share
 of the time on each kind of leg and tack, and the time to finish. Below it, the next leg as
 published by the plugin, matching row 2*
+
+<img src="https://raw.githubusercontent.com/gregw/signalk-racer/main/images/racer-course-phone.png" alt="Course page on a phone" height="400">
+<img src="https://raw.githubusercontent.com/gregw/signalk-racer/main/images/racer-course-tablet.png" alt="Course page on a tablet" height="400">
+
+*The course page on a phone and on a tablet in landscape, sailing to reefBoat, the first point of
+Course 4A. The highlighted row's figures are from the boat, in blue; the table scrolls sideways
+with the point number and name kept in view.*
 
 _Moved from the README by Claude Code on behalf of @gregw._
