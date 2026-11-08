@@ -1,11 +1,21 @@
 # Webapp
 
-The racer webapp opens on a menu of three pages:
+The racer webapp opens on a menu of four pages:
 
+- **COURSE**: the [course review](#course-review) of the active route;
 - **START**: the start line (select, set and adjust it), its visualisation with the time and
   distance to the line, and the start timer;
-- **VMG**: the [VMG detail](#vmg-detail) page, including adjusting the best VMGs;
-- **COURSE**: the [course review](#course-review) of the active route.
+- **LAY LINES**: the [lay lines](#lay-lines-page) into the waypoint being sailed to;
+- **VMG**: the [VMG detail](#vmg-detail) page, including adjusting the best VMGs.
+
+The menu page also sets the theme for the whole webapp, remembered in the browser:
+
+- **Dark**: light on black, as in the screenshots;
+- **Light**: dark on white, for reading in sunlight;
+- **Night**: dim red on black, to keep night vision. Port is a deep red and starboard a brighter
+  orange red;
+- **Auto** (the default): Night when the boat's `environment.mode` is `night`, otherwise the
+  device's own light or dark setting.
 
 ## Start line visualisation
 
@@ -59,8 +69,8 @@ drawn as long dashed lines: green for starboard tack, red for port. They come fr
 the beat and gybe angles (`performance.beatAngle` and `performance.gybeAngle`) published by
 another plugin, such as
 [signalk-polar-performance-plugin](https://www.npmjs.com/package/signalk-polar-performance-plugin).
-Without those angles, a beat angle of 45° and a gybe angle of 135° (45° off dead downwind) are
-used. Only the lay lines laid from behind the line are drawn: upwind, the close hauled ones;
+Without those angles, the active polar's best VMG angles in the TWS are used, and without a
+polar, a beat angle of 45° and a gybe angle of 135° (45° off dead downwind). Only the lay lines laid from behind the line are drawn: upwind, the close hauled ones;
 downwind, the gybe angle ones; on a reach, one of each. In the screenshots above, the wind is
 20° to the right of square, so the starboard tack lay lines (green) come back steeply from each
 end, and the port tack ones (red) lie closer to the line.
@@ -68,7 +78,36 @@ end, and the port tack ones (red) lie closer to the line.
 The lay lines are only for reference. The time to line is worked out from the
 [start VMG zone](Start-VMG-Zone), not from them.
 
+The current, when known, is shown as a blue arrow beside the wind arrow, pointing the way it
+flows.
+
 See [Skip Widgets](Skip-Widgets) for a full description of the line visualisation.
+
+## Lay lines page
+
+The lay lines page draws the waypoint being sailed to (the Course API's next point) at the
+top middle, with a dashed circle three boat lengths around it, and the boat at true scale,
+with an arrow for a minute's sailing at its COG and SOG, and its track over the last hour
+(kept in the browser while the page is open). The bearing to the waypoint is always straight
+up, so a north arrow is drawn top left; the wind and, when known, the current (blue) are drawn
+top right.
+
+The view keeps the boat in the bottom third. While it stays there, the view is held; when it
+leaves, the view is turned and scaled to put the waypoint straight up and the boat back in the
+middle of the bottom third. Within ten boat lengths of the waypoint the scale stops growing
+and the view stops turning, unless the boat would be lost off the side.
+
+The lay lines into the waypoint are close hauled when it is upwind of the boat and at the gybe
+angle when downwind: green for starboard tack, red for port. The angles are, as for the course
+review, `performance.beatAngle` and `performance.gybeAngle` when published, else the active
+polar's best VMG angles in the TWS, else 45° and 135°. A faint wind ladder covers the
+drawing: rungs square to the wind, one through the waypoint and the rest a round distance
+apart (given bottom left), each one a step nearer to or further from the waypoint upwind.
+
+Below the drawing are the bearing (BTW) and distance (DTW) to the waypoint, and the time and
+distance to each [lay line](Algorithms#lay-lines) as the plugin publishes them: **TO LAY LINE**,
+sailing on, and **AFTER TACK** (or **AFTER GYBE** downwind), tacking now. Past a lay line, they
+are negative, in amber.
 
 ## VMG detail
 
@@ -88,11 +127,12 @@ back from the course side has not been sailed, and a manual adjustment stands in
 ## Course review
 
 The course page has a row for every point of the active route, or of
-any route chosen from the list, in the order it is sailed:
+any route chosen from the list (the active one marked), in the order it is sailed. The columns,
+or pairs of them, are chosen from the ☰ menu top right; the choice is remembered in the
+browser:
 
-- **BTW / DTW**: the bearing and distance from the boat to each point, in smaller type, shown
-  when the box beside the **Waypoint** heading is ticked (unticked by default; the choice is
-  remembered in the browser);
+- **BTW / DTW**: the bearing and distance from the boat to each point, in smaller type (hidden
+  by default);
 - **Leg heading / length**: from the previous point of the course;
 - **TWA**: on each leg in the true wind direction measured now, with the favoured tack,
   starboard (S) or port (P), and whether it is a beat, reach or run (see below);
@@ -132,6 +172,10 @@ wind can only be set by hand.
 The current has its own **Live** box: untick it to set the set (the direction it flows
 towards) and drift, typing them or with the − and + buttons (5° and 0.2 kn a press), and the
 Set column shows that current against each leg instead.
+
+**Activate** navigates the route shown, from its first point, through the server's Course API;
+on the active route, **Deactivate** clears the course, and **<** and **>** move the point being
+sailed to back or on one. Changing the course needs a login with write access.
 
 On the active route, passed points are dimmed, the point being sailed to is highlighted, and the
 distance remaining is shown. The bearing and distance to the next point published by the server's

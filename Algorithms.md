@@ -61,4 +61,24 @@ Line distances are measured from the **bow**, not the GPS position. How the bow 
 - If the `environment.wind.directionTrue` is available, then the True Wind Angle for the next leg is also calculated as `navigation.racing.nextLegTrueWindAngle`
 - The active route does not affect the start line calculations.
 
+## Lay lines
+- With a point being sailed to (the Course API's next point, on a route or not), the TWD, and
+  the COG and SOG, the distance and time to the lay lines into it are published on the
+  standard `navigation.racing.layline` and `navigation.racing.oppositeLayline` paths.
+- The lay lines are the lines through the point that a boat sailing the tack (beat) angle on
+  each tack lays it from, when the point is upwind of abeam; or the gybe angle on each gybe,
+  when it is downwind of abeam. The angles are `performance.beatAngle` and
+  `performance.gybeAngle` when published, else the active polar's best VMG angles in the TWS,
+  else 45° and 135°. The tack is the one the COG is on.
+- `layline` is the lay line crossing the current course, the one on the other tack: the
+  distance to it along the COG, and the time at the SOG.
+- `oppositeLayline` is the lay line parallel to the current course, the one on this tack: the
+  distance to it after tacking, or gybing, now and sailing the other tack's heading, and the
+  time at the SOG.
+- A lay line already crossed (overstood) gives a negative distance and time: how far back
+  along that course it was crossed. A course that never reaches the lay line, or reaches it
+  only beyond the point, gives `null`, as does a SOG below 0.1 m/s for the time.
+- The lay lines are through the water headings drawn over the ground: the current and
+  leeway are not allowed for.
+
 _Moved from the README by Claude Code on behalf of @gregw._

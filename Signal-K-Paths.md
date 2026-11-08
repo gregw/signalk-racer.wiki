@@ -24,6 +24,10 @@ This plugin calculates and publishes the following Signal K paths:
 | `navigation.racing.startLineStb`           | Location of the starboard (boat) end of the start line                 | `{latitude,longitude}`                             | Y   |
 | `navigation.racing.nextLegHeading`         | True heading for the next leg of the course                            | `rad`                                              |     |
 | `navigation.racing.nextLegTrueWindAngle`   | True Wind Angle for the next leg of the course                         | `rad`                                              |     |
+| `navigation.racing.layline.distance`       | Distance along the COG to the [lay line](Algorithms#lay-lines) on the other tack into the next point; negative when past it | `m` | Y |
+| `navigation.racing.layline.time`           | Time to that lay line at the SOG; negative when past it                | `s`                                                | Y   |
+| `navigation.racing.oppositeLayline.distance` | Distance to the [lay line](Algorithms#lay-lines) on this tack, tacking (or gybing) now; negative when past it | `m` | Y |
+| `navigation.racing.oppositeLayline.time`   | Time to that lay line at the SOG; negative when past it                | `s`                                                | Y   |
 | `navigation.racing.timeToStart`            | Period of time until the race start                                    | `s`                                                | Y   |
 | `navigation.racing.timeToLine`             | Period of time to sail to the line at best VMG                         | `s`                                                |     |
 | `navigation.racing.timeToBurn`             | Period of time delay before sailing to the at best VMG                 | `s`                                                |     |
