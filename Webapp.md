@@ -8,7 +8,7 @@ The racer webapp opens on a menu of four pages:
 - **LAY LINES**: the [lay lines](#lay-lines-page) into the waypoint being sailed to;
 - **VMG**: the [VMG detail](#vmg-detail) page, including adjusting the best VMGs.
 
-The menu page also sets the theme for the whole webapp, remembered in the browser:
+The menu page also sets the theme for the whole webapp, remembered in the browser (see the [theme examples](#theme-examples)):
 
 - **Dark**: light on black, as in the screenshots;
 - **Light**: dark on white, for reading in sunlight;
@@ -230,5 +230,14 @@ published by the plugin, matching row 2*
 *The course page on a phone and on a tablet in landscape, sailing to reefBoat, the first point of
 Course 4A. The highlighted row's figures are from the boat, in blue; the table scrolls sideways
 with the point number and name kept in view.*
+
+## Theme examples
+
+The course page from a test course on a tablet in landscape, in the Light theme, for reading in
+sunlight, and the Night theme, dim red on black to keep night vision. Port and starboard stay
+told apart in Night: port a deep red, starboard a brighter orange red.
+
+<img src="https://raw.githubusercontent.com/gregw/signalk-racer/main/images/racer-course-light.png" alt="Course page in the Light theme" width="400">
+<img src="https://raw.githubusercontent.com/gregw/signalk-racer/main/images/racer-course-night.png" alt="Course page in the Night theme" width="400">
 
 _Moved from the README by Claude Code on behalf of @gregw._
