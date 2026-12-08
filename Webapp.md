@@ -47,16 +47,12 @@ bottom, and the drawing filling the space between; with either shown, the page s
 <img src="https://raw.githubusercontent.com/gregw/signalk-racer/main/images/racer-start-phone.png" alt="Start page with its controls hidden on a phone" height="400">
 <img src="https://raw.githubusercontent.com/gregw/signalk-racer/main/images/racer-start-tablet.png" alt="Start page with its controls hidden on a tablet" height="400">
 
-*With 43s to the start, the boat is 77m behind a 100m line, below its starboard end, with the
-wind and the current (blue) top right: 31s to the line, so 11s to burn. The circle above the
-line marks where it would get to at the gun.*
+*With 10s to the start, the boat is 50m behind a 113m line and 21m outside the start VMG zone
+beyond its starboard end, with the wind top right: 24s to the line, so 14s late (TTB in amber).
+The circle marks where it would get to at the gun.*
 
-With the controls shown, on a phone. Here the wind is 20° to the right of square to the line, so the
-starboard end is favoured. With 32s to the start, the boat is 42m behind the line and 17m
-outside the [start VMG zone](Start-VMG-Zone) beyond the starboard end, reaching towards the
-zone on starboard tack, 10° above parallel to the line. The time to line is for 17m along the
-line into the zone, then 42m up to the line: 25s, so the boat has 7s to burn, and the circle
-above the line marks where it would get to at the gun.
+With the controls shown, on a phone, at the same moment: the timer controls above the drawing,
+and the start line choice and the port and starboard end adjustments below it.
 
 <img src="https://raw.githubusercontent.com/gregw/signalk-racer/main/images/racer-start-timer.png" alt="Start page: timer and line visualisation" width="300">
 <img src="https://raw.githubusercontent.com/gregw/signalk-racer/main/images/racer-start-line.png" alt="Start page: line visualisation and line adjustment" width="300">
@@ -132,10 +128,10 @@ VMG comes from in yellow.
 
 ![VMG page on a tablet](https://raw.githubusercontent.com/gregw/signalk-racer/main/images/racer-vmg-detail.png)
 
-*The VMG page on a landscape tablet, with illustrative values: a 12 kn northerly and a line square
-to it. Towards the course side the tuned factor (86%) has been learnt from 260 samples; towards the
-starboard end there are only 60, so it is half the direction's own ratio and half the pooled 88%;
-back from the course side has not been sailed, and a manual adjustment stands in*
+*The VMG page in a wide window, live: a 12.5 kn wind and the boat just behind the line. To the
+course side and the port end, the tuned performance factor is learnt from 90 polar ratios (75%
+weight); towards the starboard end and back from the course side none have been taken yet, so
+the boat's pooled factor is used.*
 
 ## Course review
 
@@ -207,22 +203,22 @@ leg, down against it, sideways across it, thicker the stronger it is, with the s
 
 ![Course page](https://raw.githubusercontent.com/gregw/signalk-racer/main/images/racer-course.png)
 
-*The course page sailing to the first point of the active route, in the live wind (TWD 045° at
-13.2 kn), with no current known. Each leg is a beat, reach or run on its favoured tack, with the
-apparent wind and VMG at the polar speed, and the ETA at each point. Above the table, the share
-of the time on each kind of leg and tack, and the time to finish. Below it, the current point
-and the next leg, matching row 2*
+*The course page sailing to NorthHead, the first point of the active route Cabbage Tree, in the
+live wind (TWD 157° at 10.3 kn), with no current known. Each leg is a beat, reach or run on its
+favoured tack, with the apparent wind and VMG at the polar speed, and the ETA at each point. Above
+the table, the share of the time on each kind of leg and tack, and the time to finish. Below it,
+the Current point and the Next leg, matching row 2*
 
 <img src="https://raw.githubusercontent.com/gregw/signalk-racer/main/images/racer-course-phone.png" alt="Course page on a phone" height="400">
 <img src="https://raw.githubusercontent.com/gregw/signalk-racer/main/images/racer-course-tablet.png" alt="Course page on a tablet" height="400">
 
-*The course page on a phone and on a tablet in landscape, sailing to reefBoat, the first point of
-Course 4A. The highlighted row's figures are from the boat, in blue; the table scrolls sideways
-with the point number and name kept in view.*
+*The course page on a phone and on a tablet in landscape, sailing to NorthHead, the first point
+of Cabbage Tree. The highlighted row's figures are from the boat, in blue; the table scrolls
+sideways with the point number and name kept in view.*
 
 ## Theme examples
 
-The course page from a test course on a tablet in landscape, in the Light theme, for reading in
+The course page on a tablet in landscape, in the Light theme, for reading in
 sunlight, and the Night theme, dim red on black to keep night vision. Port and starboard stay
 told apart in Night: port a deep red, starboard a brighter orange red.
 

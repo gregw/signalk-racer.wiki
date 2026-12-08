@@ -57,8 +57,7 @@ are negative, in amber.
 <img src="https://raw.githubusercontent.com/gregw/signalk-racer/main/images/racer-laylines-phone.png" alt="LAYS page on a phone" height="400">
 <img src="https://raw.githubusercontent.com/gregw/signalk-racer/main/images/racer-laylines-tablet.png" alt="LAYS page on a tablet" height="400">
 
-*Sailing to reefBoat, 83m away, with a 2 minute track behind, the three boat length circle round
-the waypoint and the current (blue) under the wind arrow. 40s (81m) on to the lay line, or 10s
-(20m) after a tack to the other one.*
+*Sailing to NorthHead, 1.0nm away on a bearing of 091°, with the wind ladder's rungs 500m
+apart. 05:19 (1150m) on to the lay line, or 06:10 (1332m) after a tack to the other one.*
 
 _Written by Claude Code on behalf of @gregw._
