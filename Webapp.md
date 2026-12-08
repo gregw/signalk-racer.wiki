@@ -5,11 +5,12 @@ The racer webapp opens on a menu of four pages:
 - **COURSE**: the [course review](#course-review) of the active route;
 - **START**: the start line (select, set and adjust it), its visualisation with the time and
   distance to the line, and the start timer;
-- **LAY LINES**: the [lay lines](#lay-lines-page) into the waypoint being sailed to;
+- **LAYS**: the [lay lines](#lay-lines-page) into the waypoint being sailed to;
 - **VMG**: the [VMG detail](#vmg-detail) page, including adjusting the best VMGs.
 
-Below them, **DOCUMENTATION** opens this wiki (it needs an internet connection). Each page's
-links along the top start with **Racer**, back to the menu.
+Below them, **DOCUMENTATION** opens this wiki (it needs an internet connection). Every page has
+the same menu at the top right, **Racer : Course · Start · Lays · VMG**: Racer goes back to the menu,
+and the current page is in bold.
 
 The button at the very top right of every page puts the webapp in full screen, hiding the
 browser's location and tab bars, which on a tablet take height the drawings need. It stays full
@@ -168,7 +169,7 @@ back from the course side has not been sailed, and a manual adjustment stands in
 
 The course page has a row for every point of the active route, or of
 any route chosen from the list (the active one marked), in the order it is sailed. The columns,
-or pairs of them, are chosen from the ☰ menu top right; the choice is remembered in the
+or pairs of them, are chosen from the ☰ menu top left; the choice is remembered in the
 browser. All bearings are true.
 
 - **BTW / DTW**: the bearing and distance from the boat to each point, in smaller type (hidden
