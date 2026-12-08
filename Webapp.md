@@ -5,7 +5,7 @@ The racer webapp opens on a menu of four pages:
 - **COURSE**: the [course review](#course-review) of the active route;
 - **START**: the start line (select, set and adjust it), its visualisation with the time and
   distance to the line, and the start timer;
-- **LAYS**: the [lay lines](#lay-lines-page) into the waypoint being sailed to;
+- **LAYS**: the [lay lines](Laylines#the-lays-page) into the waypoint being sailed to;
 - **VMG**: the [VMG detail](#vmg-detail) page, including adjusting the best VMGs.
 
 Below them, **DOCUMENTATION** opens this wiki (it needs an internet connection). Every page has
@@ -113,38 +113,10 @@ flows.
 
 See [Skip Widgets](Skip-Widgets) for a full description of the line visualisation.
 
-## Lay lines page
+## LAYS page
 
-The lay lines page draws the waypoint being sailed to (the Course API's next point) at the
-top middle, with a dashed circle three boat lengths around it, and the boat at true scale,
-with an arrow for a minute's sailing at its COG and SOG, and its track over the last 15 minutes
-(kept in the browser while the page is open; reloading the page twice within 10 seconds clears it). The bearing to the waypoint is always straight
-up, so a north arrow is drawn top left; the wind and, when known, the current (blue) are drawn
-top right.
-
-The view keeps the boat in the bottom third. While it stays there, the view is held; when it
-leaves, the view is turned and scaled to put the waypoint straight up and the boat back in the
-middle of the bottom third. Within ten boat lengths of the waypoint the scale stops growing
-and the view stops turning, unless the boat would be lost off the side.
-
-The lay lines into the waypoint are close hauled when it is upwind of the boat and at the gybe
-angle when downwind: green for starboard tack, red for port. The angles are, as for the course
-review, `performance.beatAngle` and `performance.gybeAngle` when published, else the active
-polar's best VMG angles in the TWS, else 45° and 135°. A faint wind ladder covers the
-drawing: rungs square to the wind, one through the waypoint and the rest a round distance
-apart (given bottom left), each one a step nearer to or further from the waypoint upwind.
-
-Below the drawing are the bearing (BTW) and distance (DTW) to the waypoint, and the time and
-distance to each [lay line](Algorithms#lay-lines) as the plugin publishes them, time then distance:
-**Lay Line**, sailing on, and **Other Lay**, tacking (or gybing, downwind) now. Past a lay line, they
-are negative, in amber.
-
-<img src="https://raw.githubusercontent.com/gregw/signalk-racer/main/images/racer-laylines-phone.png" alt="Lay lines page on a phone" height="400">
-<img src="https://raw.githubusercontent.com/gregw/signalk-racer/main/images/racer-laylines-tablet.png" alt="Lay lines page on a tablet" height="400">
-
-*Sailing to reefBoat, 83m away, with a 2 minute track behind, the three boat length circle round
-the waypoint and the current (blue) under the wind arrow. 40s (81m) on to the lay line, or 10s
-(20m) after a tack to the other one.*
+The waypoint being sailed to, its lay lines and the approach to it: see
+[Lay lines](Laylines#the-lays-page).
 
 ## VMG detail
 
