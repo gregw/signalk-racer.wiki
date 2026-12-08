@@ -8,6 +8,17 @@ The racer webapp opens on a menu of four pages:
 - **LAY LINES**: the [lay lines](#lay-lines-page) into the waypoint being sailed to;
 - **VMG**: the [VMG detail](#vmg-detail) page, including adjusting the best VMGs.
 
+Below them, **DOCUMENTATION** opens this wiki (it needs an internet connection). Each page's
+links along the top start with **Racer**, back to the menu.
+
+The button at the very top right of every page puts the webapp in full screen, hiding the
+browser's location and tab bars, which on a tablet take height the drawings need. It stays full
+screen from page to page: the webapp is one page, with each of the others shown inside the
+menu page (`index.html#start`, `#laylines`, `#course`, `#vmg`), so the browser never leaves
+full screen. A page opened on its own, such as `start.html`, moves into the menu page. The
+browser's back button goes back through the pages. Not every browser has full screen: on an
+iPhone the button is left out.
+
 The menu page also sets the theme for the whole webapp, remembered in the browser (see the [theme examples](#theme-examples)):
 
 - **Dark**: light on black, as in the screenshots;
