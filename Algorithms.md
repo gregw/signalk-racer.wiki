@@ -57,7 +57,7 @@ Line distances are measured from the **bow**, not the GPS position. How the bow 
 - Line bearing (rhumb line from starboard to port)
 
 ## Next Leg
-- If a course is active then the true bearing for the next leg is calculated as `navigation.racing.nextLegHeading`
+- If a course is active then the true bearing for the next leg is calculated as `navigation.racing.nextLegHeading`, and its length as `navigation.racing.nextLegLength`
 - If the `environment.wind.directionTrue` is available, then the True Wind Angle for the next leg is also calculated as `navigation.racing.nextLegTrueWindAngle`
 - The active route does not affect the start line calculations.
 

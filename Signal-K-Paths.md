@@ -23,6 +23,7 @@ This plugin calculates and publishes the following Signal K paths:
 | `navigation.racing.startLinePort`          | Location of the port (pin) end of the start line                       | `{latitude,longitude}`                             | Y   |
 | `navigation.racing.startLineStb`           | Location of the starboard (boat) end of the start line                 | `{latitude,longitude}`                             | Y   |
 | `navigation.racing.nextLegHeading`         | True heading for the next leg of the course                            | `rad`                                              |     |
+| `navigation.racing.nextLegLength`          | Length of the next leg of the course                                   | `m`                                                |     |
 | `navigation.racing.nextLegTrueWindAngle`   | True Wind Angle for the next leg of the course                         | `rad`                                              |     |
 | `navigation.racing.layline.distance`       | Distance along the COG to the [lay line](Algorithms#lay-lines) on the other tack into the next point; negative when past it | `m` | Y |
 | `navigation.racing.layline.time`           | Time to that lay line at the SOG; negative when past it                | `s`                                                | Y   |

@@ -142,6 +142,10 @@ ratios, the tuned performance factor, any adjustment, the VMG now and the effect
 centre shows the wind, the performance factor and the pooled speed ratios. The directions the
 time to line is built from are outlined. See [Start VMG](Start-VMG) for how these are worked out.
 
+Speeds are in knots. The large number in each direction is its effective VMG: the best of the
+best VMG, the VMG now and the floor. The row forcing it is in bold yellow, and the rows the best
+VMG comes from in yellow.
+
 ![VMG page on a tablet](https://raw.githubusercontent.com/gregw/signalk-racer/main/images/racer-vmg-detail.png)
 
 *The VMG page on a landscape tablet, with illustrative values: a 12 kn northerly and a line square
@@ -154,7 +158,7 @@ back from the course side has not been sailed, and a manual adjustment stands in
 The course page has a row for every point of the active route, or of
 any route chosen from the list (the active one marked), in the order it is sailed. The columns,
 or pairs of them, are chosen from the ☰ menu top right; the choice is remembered in the
-browser:
+browser. All bearings are true.
 
 - **BTW / DTW**: the bearing and distance from the boat to each point, in smaller type (hidden
   by default);
@@ -177,7 +181,7 @@ the gybe angle, and otherwise a **reach**. The angles are `performance.beatAngle
 `performance.gybeAngle`, published by e.g.
 [signalk-polar-performance-plugin](https://www.npmjs.com/package/signalk-polar-performance-plugin);
 without them, the active polar's best VMG angles in the TWS; and without a polar, 45° and 135°
-(tacking and gybing through 90°). A beat or run is sailed as two tacks or gybes at those angles, split to make good the leg: the S or P is the tack sailed most, and is smaller and fainter the closer the leg
+(tacking and gybing through 90°). A beat or run is sailed as two tacks or gybes at those angles, split to make good the leg: the S (green) or P (red) is the tack sailed most, and is smaller and fainter the closer the leg
 is to even on both.
 
 Above the table are the totals for the course still to sail: the time beating, reaching and
@@ -205,12 +209,13 @@ sailed to back or on one. Changing the course needs a login with write access.
 
 On the active route, passed points are dimmed, the point being sailed to is highlighted, and the
 distance remaining is shown. The highlighted row's figures (bearing, distance, TWA, polar figures
-and current) are from the boat's position rather than the last point, in blue. The bearing and distance to the next point published by the server's
-Course API, or by a chart plotter over NMEA (e.g. 0183 `RMB`/`BWC`, NMEA 2000 PGN 129284), are
-shown below the table, and on their own when there is no route. A waypoint moved since the route
+and current) are from the boat's position rather than the last point, in blue. Below the table, **Current** is the BTW, DTW and TWA to the point being sailed
+to, as published by the server's Course API, or by a chart plotter over NMEA (e.g. 0183
+`RMB`/`BWC`, NMEA 2000 PGN 129284), and shown on its own when there is no route; **Next** is the
+heading (BTW), length (DTW) and TWA of the leg after it, as published by the plugin
+(`navigation.racing.nextLegHeading`, `nextLegLength` and `nextLegTrueWindAngle`). A waypoint moved since the route
 was made is flagged: the route keeps its own copy of the position, which is what is navigated to.
-The next leg heading and TWA published by the plugin are also shown, and should match the row
-after the highlighted one. The point number and name stay in view when the table scrolls sideways.
+Next should match the row after the highlighted one. The point number and name stay in view when the table scrolls sideways.
 
 When the current is known (`environment.current`, or the set and drift paths published by e.g.
 signalk-derived-data), the Set column shows it as a blue arrow relative to each leg: up with the
@@ -221,8 +226,8 @@ leg, down against it, sideways across it, thicker the stronger it is, with the s
 *The course page sailing to the first point of the active route, in the live wind (TWD 045° at
 13.2 kn), with no current known. Each leg is a beat, reach or run on its favoured tack, with the
 apparent wind and VMG at the polar speed, and the ETA at each point. Above the table, the share
-of the time on each kind of leg and tack, and the time to finish. Below it, the next leg as
-published by the plugin, matching row 2*
+of the time on each kind of leg and tack, and the time to finish. Below it, the current point
+and the next leg, matching row 2*
 
 <img src="https://raw.githubusercontent.com/gregw/signalk-racer/main/images/racer-course-phone.png" alt="Course page on a phone" height="400">
 <img src="https://raw.githubusercontent.com/gregw/signalk-racer/main/images/racer-course-tablet.png" alt="Course page on a tablet" height="400">
