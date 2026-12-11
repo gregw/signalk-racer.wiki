@@ -139,14 +139,22 @@ the boat's pooled factor is used.*
 
 ## Course review
 
-The course page has a row for every point of the active route, or of
-any route chosen from the list (the active one marked), in the order it is sailed. The columns,
+The course page is one window high. From the top:
+- the route, chosen from the list (by name, the active one marked), with **Activate** and the
+  **<** and **>** buttons;
+- the wind and current the course is reviewed in;
+- the detail table, scrolling in the room left, its point number and name pinned;
+- the time and distance to sail: on the active route the time remaining, and the distance
+  remaining / total;
+- the share of the time beating, reaching, broad reaching and running, and on port and starboard.
+
+The detail table has a row for every point of the active route, or of
+any route chosen from the list, in the order it is sailed. The columns,
 or pairs of them, are chosen from the ☰ menu top left; the choice is remembered in the
 browser. All bearings are true.
 
-- **BTW / DTW**: the bearing and distance from the boat to each point, in smaller type (hidden
-  by default);
-- **Leg heading / length**: from the previous point of the course;
+- **BTW / DTW**: the bearing and distance to each point: from the boat to the point being
+  sailed to, and from the previous point of the course to every other;
 - **TWA**: on each leg in the true wind direction measured now, with the favoured tack,
   starboard (S) or port (P), and whether it is a beat, reach or run (see below);
 - **AWA / AWS / VMG / Leg time / ETA**, with an active polar: the apparent wind sailing each leg (on the
@@ -168,8 +176,14 @@ without them, the active polar's best VMG angles in the TWS; and without a polar
 (tacking and gybing through 90°). A beat or run is sailed as two tacks or gybes at those angles, split to make good the leg: the S (green) or P (red) is the tack sailed most, and is smaller and fainter the closer the leg
 is to even on both.
 
-Above the table are the totals for the course still to sail: the time beating, reaching and
-running, and on port and starboard, and with a polar the time to sail it. Times are at the
+A reach with a TWA deeper than 120° is shown as **broad**: it is still sailed straight, not
+gybed, but somewhere in there running sails may pay rather than reaching ones. The totals count
+it on its own, as Broad.
+
+Below the table are, with a polar, the time to sail and the distance: on the active route the
+time remaining (the total would include legs already sailed, at the polar speed rather than as
+sailed) and the distance remaining / total; on any other route the totals. Under them are the shares for the course still to sail:
+the time beating, reaching, broad reaching and running, and on port and starboard. Times are at the
 active polar's speeds in the TWS; without a polar, the distance sailed is used instead.
 
 With a polar, each leg is timed at the polar speed (STW) at the angle sailed, times the
@@ -191,15 +205,15 @@ Set column shows that current against each leg instead.
 on the active route, **Deactivate** clears the course, and **<** and **>** move the point being
 sailed to back or on one. Changing the course needs a login with write access.
 
-On the active route, passed points are dimmed, the point being sailed to is highlighted, and the
-distance remaining is shown. The highlighted row's figures (bearing, distance, TWA, polar figures
-and current) are from the boat's position rather than the last point, in blue. Below the table, **Current** is the BTW, DTW and TWA to the point being sailed
-to, as published by the server's Course API, or by a chart plotter over NMEA (e.g. 0183
-`RMB`/`BWC`, NMEA 2000 PGN 129284), and shown on its own when there is no route; **Next** is the
-heading (BTW), length (DTW) and TWA of the leg after it, as published by the plugin
-(`navigation.racing.nextLegHeading`, `nextLegLength` and `nextLegTrueWindAngle`). A waypoint moved since the route
+On the active route, passed points are dimmed and the point being sailed to is highlighted. The
+highlighted row's figures (bearing, distance, TWA, polar figures
+and current) are from the boat's position rather than the last point, in blue. A waypoint moved since the route
 was made is flagged: the route keeps its own copy of the position, which is what is navigated to.
-Next should match the row after the highlighted one. The point number and name stay in view when the table scrolls sideways.
+**update** puts the route's copy where the waypoint is now, and **all** does so for every moved
+point of the route; on the active route the point being sailed to is set again, so the course
+follows. It needs a login with write access.
+The point number and name stay in view when the table scrolls
+sideways, and the headings when it scrolls down.
 
 When the current is known (`environment.current`, or the set and drift paths published by e.g.
 signalk-derived-data), the Set column shows it as a blue arrow relative to each leg: up with the
