@@ -4,7 +4,8 @@ This plugin calculates and publishes the following Signal K paths:
 
 | Path                                       | Description                                                            | Units                                              | Std |
 |--------------------------------------------|------------------------------------------------------------------------|----------------------------------------------------|-----|
-| `navigation.racing.distanceStartline`      | Distance from the bow to the start line, over the legs of the [start VMG zone](Start-VMG-Zone) approach; negative when OCS, the distance on the course side | `m` | Y |
+| `navigation.racing.distanceStartline`      | Distance from the nearest point of the [hull](Bow-position) to the start line, over the legs of the [start VMG zone](Start-VMG-Zone) approach; negative when OCS, the distance on the course side | `m` | Y |
+| `navigation.racing.startApproach`          | The point of the [hull](Bow-position#the-distance-to-the-line) the distance is measured from, as an offset from `navigation.position`, and the legs of its approach | object |     |
 | `navigation.racing.startLineLength`        | Total length of the start line                                         | `m`                                                |     |
 | `navigation.racing.startLineBearing`       | Bearing of the start line, from the stb end to the port end            | `rad`                                              |     |
 | `navigation.racing.stbLineBias`            | Bias of the start line toward the starboard end                        | `m`                                                |     |

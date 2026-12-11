@@ -4,9 +4,9 @@
 
 The `startLineStb` and `startLinePort` configurations are used to search resources for matching waypoints. These waypoints can be modified in real time (e.g. moving or setting in Freeboard SK) and the algorithm with update to the new line.  Named lines can also be used to substitute different pairs of named waypoints to use as a line.
 
-## Bow position
+## The hull
 
-Line distances are measured from the **bow**, not the GPS position. How the bow is found from `navigation.position`, including the signalk-server GNSS (CCRP) correction, is described in [Bow position](Bow-position).
+Line distances are measured from the point of the hull nearest the line: the bow, or a stern corner of a triangle about `navigation.position`, taken to be the CCRP. See [The hull](Bow-position).
 
 ## Distance to Start Line (`navigation.racing.distanceStartline`)
 
@@ -14,13 +14,13 @@ Line distances are measured from the **bow**, not the GPS position. How the bow 
 
 *The start VMG zone: inside it the distance is straight across to the line, outside it the boat must first reach the zone*
 
-- Computes the distance from the **bow** of the boat to the configured start line.  
+- Computes the distance from the **nearest point of the hull** (as a rule the bow) to the configured start line.  
 - For boats within the [start VMG zone](Start-VMG-Zone) (bounded off each end of the line by a line at `startVmgZoneAngle`, 60° by default, below its extension), the perpendicular distance to the line is used.
 - For boats outside of the start VMG zone, the distance is the total of the legs of the [approach](Start-VMG-Zone#outside-the-zone): back to the clearance behind the line if shallower than that, along the line into the zone, then up to the line.
-- Uses the [bow position](Bow-position) rather than the GPS position.
+- Uses the [hull](Bow-position) rather than the GPS position: the bow, or a stern corner when sailing away from the line, or the point furthest over it when OCS. The point and the legs are published as `navigation.racing.startApproach`.
 - The result is:
-    - **Negative** when the bow is **over the line (OCS)**
-    - **Positive** when the bow is **behind the line**
+    - **Negative** when any of the hull is **over the line (OCS)**
+    - **Positive** when all the hull is **behind the line**
 - The distance to line is calculated while the start timer is counting down, or otherwise when within `nearLineDistance` (default 1nm) of the line. The active route is not considered.
 
 ## Start Line Bias (`navigation.racing.stbLineBias`)
