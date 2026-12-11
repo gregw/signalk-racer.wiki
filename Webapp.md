@@ -60,8 +60,12 @@ and the start line choice and the port and starboard end adjustments below it.
 The webapp draws the line "line up": always horizontal, with the **port (pin) end to the left**
 and the **starboard (committee boat) end to the right**. The course side of the line is therefore
 always the **upper** half of the drawing and the pre-start side the lower half, so the arrow beside
-the line length and start heading always points straight up. The drawing is auto-scaled to fit the
-line and the boat, so it zooms as the boat closes. The line length and the heading to sail to cross
+the line length and start heading always points straight up. The drawing is scaled to fit the boat,
+its approach legs, and the nearer end of the line with at least five boat lengths of it, as large
+as they will go: the line along the top edge when the boat is behind it, along the bottom when
+over, and any spare width spent showing more of the line. It zooms in steps of 1.25×, in only
+when there is room for the next step, so it closes in as the boat does without pumping; between
+steps the line holds still and the boat is seen to move. The line length and the heading to sail to cross
 the line are marked on the line itself, and the boat is drawn as a triangle pointing along its
 heading, amber when OCS.
 
