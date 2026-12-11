@@ -129,6 +129,24 @@ time to line is built from are outlined. See [Start VMG](Start-VMG) for how thes
 Speeds are in knots. The large number in each direction is its effective VMG: the best of the
 best VMG, the VMG now and the floor. The row forcing it is in bold yellow, and the rows the best
 VMG comes from in yellow.
+Once the countdown reaches zero, the four directions are greyed: they are about the start,
+which is over. They come back with the next countdown.
+
+For after the start, the top of the centre, **To the waypoint**, shows closing on the point being
+sailed to, whenever there is one:
+- **BTW / DTW** to it;
+- **VMC now**: the velocity made good on course, the SOG along the bearing to it (over the
+  ground, current included, as that is what closes the distance);
+- **Polar VMC**: the best VMC the active polar allows in the live wind (with its performance
+  factor), and the **best heading / TWA** to sail for it, on the better tack;
+- **Other tack**: the best on the other tack, when it closes at all: beyond the lay lines the
+  two are close;
+- **VMC ratio**: VMC now over polar VMC;
+- **Time at polar VMC**: the DTW over the polar VMC, an estimate that assumes the polar VMC
+  holds all the way, with a tack or gybe on the lay line where one is needed.
+
+VMC is against the mark rather than the wind, so on a leg where the mark is not dead up or
+downwind, the best heading is often not the best VMG angle.
 
 ![VMG page on a tablet](https://raw.githubusercontent.com/gregw/signalk-racer/main/images/racer-vmg-detail.png)
 
