@@ -39,7 +39,8 @@ The menu page also sets the theme for the whole webapp, remembered in the browse
 The start page: the time to start, the start timer's controls, then the line visualisation with
 the time to line (TTL), time to burn (TTB, amber when late) and distance to line (DTL), then the
 line selector and the buttons to set, move, rotate and swap the ends of the line. The ☰ button
-beside the time to start hides or shows the timer controls, and the one beside the DTL the line
+beside the time to start hides or shows the timer controls (turned off, with a note of who runs
+the timer, while [another plugin's timer](Configuration#an-external-start-timer) is followed), and the one beside the DTL the line
 selector and buttons. Both are hidden at first, and the browser remembers which are shown. With
 both hidden, the page fits the window: the time to start at the top, TTL, TTB and DTL along the
 bottom, and the drawing filling the space between; with either shown, the page scrolls.

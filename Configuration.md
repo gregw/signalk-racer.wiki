@@ -9,6 +9,7 @@ You can configure the plugin via the Signal K web interface or by editing `setti
 | `startLineStb`            | Name of the waypoint for the starboard (committee boat) end of the line | `"startBoat"` |
 | `startLinePort`           | Name of the waypoint for the port (pin) end of the line                 | `"startPin"`  |
 | `timer`                   | Initial time for the race timer (in seconds)                            | `300`         |
+| `timerSource`             | Whose start timer to use: `auto` follows [another plugin's](#an-external-start-timer) while it publishes, `external` always follows it, `racer` ignores it | `"auto"` |
 | `period`                  | How often to update values (in milliseconds)                            | `1000`        |
 | `updateStartLineWaypoint` | Should the waypoints be updated if the line is set/adjusted             | `true`        |
 | `createStartLineWaypoint` | Should the waypoints be created if the line is set                      | `true`        |
@@ -26,5 +27,30 @@ You can configure the plugin via the Signal K web interface or by editing `setti
 | `usePolars`               | Use the active polar from signalk-polar-management, when installed      | `true`        |
 | `nearLineDistance`        | Distance to line within which it is calculated without a countdown (nm) | `1`           |
 | `lines`                   | Array of named lines                                                    | null          |
+
+## An external start timer
+
+Another plugin can run the start timer:
+- a Garmin race timer through
+  [signalk-garmin-race-timer-plugin](https://github.com/afds/signalk-garmin-race-timer-plugin),
+  publishing `navigation.racing.startTime`, `timeToStart` and `status`;
+- [signalk-racing-calculator](https://github.com/atomberg/signalk-racing-calculator), publishing
+  `navigation.racing.timeToStart` and `raceStatus`, but no start time: racer works it out from
+  the time to start.
+
+Racer follows any of these not published by racer itself (by their `$source`), and the time to
+line, time to burn and the VMGs run off that timer:
+- a `status` of `countdown`, or a `raceStatus` of `pre-start`, counts down to its start time;
+  `countdownPaused` or `setup` is a stopped timer; `racing` and `raceFinished` are past the gun. Without a `status`, a start time to come counts
+  down, and one gone is the gun;
+- racer publishes no `startTime` or `timeToStart` of its own: the other timer's are on the paths;
+- racer's timer commands are refused, and the other timer's `$source` is published on
+  `navigation.racing.timerSource`, so the [webapp](Webapp) turns its timer controls off and
+  says who runs the timer.
+
+With `timerSource` set to `auto`, once the other timer has been silent for 5 seconds, racer's own
+takes over from where the countdown had got to, and its controls come back. With `external`,
+racer never takes over; with `racer`, another timer is ignored, and the two would fight over the
+paths.
 
 _Moved from the README by Claude Code on behalf of @gregw._

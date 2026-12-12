@@ -34,6 +34,7 @@ This plugin calculates and publishes the following Signal K paths:
 | `navigation.racing.timeToLine`             | Period of time to sail to the line at best VMG                         | `s`                                                |     |
 | `navigation.racing.timeToBurn`             | Period of time delay before sailing to the at best VMG                 | `s`                                                |     |
 | `navigation.racing.startTime`              | The start time as an ISO timestamp                                     | `rfc3339`                                          |     |
+| `navigation.racing.timerSource`            | The `$source` of [another plugin's start timer](Configuration#an-external-start-timer) being followed, or null when racer runs its own | | |
 
 How each value is calculated is described in [Algorithms](Algorithms), and the VMGs in [Start VMG](Start-VMG).
 
