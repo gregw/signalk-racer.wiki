@@ -53,4 +53,13 @@ takes over from where the countdown had got to, and its controls come back. With
 racer never takes over; with `racer`, another timer is ignored, and the two would fight over the
 paths.
 
+To try this without a Garmin display, [`tools/external-timer.js`](https://github.com/gregw/signalk-racer/blob/main/tools/external-timer.js)
+in the repository publishes over the server's websocket what either plugin would, with keys to
+pause, go silent, reset and restart:
+```
+SIGNALK_TOKEN=<token> node tools/external-timer.js [--as garmin|calculator] [--minutes 5]
+```
+The token needs write permission: the `JAUTHENTICATION` cookie of a browser logged in to the
+server as admin (DevTools, Application, Cookies), or a device token.
+
 _Moved from the README by Claude Code on behalf of @gregw._
