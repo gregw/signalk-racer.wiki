@@ -29,9 +29,20 @@ Releases are cut manually from a clean `main` checkout and published to npm.
 2. Dry-run the publish to inspect the tarball contents: `npm publish --dry-run`.
 3. Publish: `npm publish` (the package is public and unscoped; no `--access` flag needed).
 
+## GitHub release
+
+Create a GitHub release for the new tag. The Signal K app store shows a plugin's changelog from
+its GitHub releases (the repository's `releases.atom` feed); a tag without a release shows only
+its tag message, which here is just the version.
+```
+gh release create signalk-racer-X.Y.Z --verify-tag --title "X.Y.Z <title>" --notes-file notes.md
+```
+The notes are a short plain bullet list of what changed, from the release's `ReleaseNotes.md`
+section: no authors, no Co-Authored-By, and no links to sessions.
+
 ## After release
 
 1. Verify on npm: `npm view signalk-racer version` should report the new version.
-2. (Optional) Create a GitHub release from the new tag with notes copied from `ReleaseNotes.md`.
+2. Check the release shows on the app store's Changelog tab.
 
 _Moved from the README by Claude Code on behalf of @gregw._
